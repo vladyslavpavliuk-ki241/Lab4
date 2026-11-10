@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Демонстрація JS Fetch API</title>
+</head>
+<body>
+    <h1>Конструкції C++ (через JS Fetch)</h1>
+    <div id="content">Завантаження...</div>
+
+    <script>
+        async function getData() {
+            const url = "api.php?entity=constructs"; 
+            try {
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`Response status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                console.log(result);
+                
+                const contentDiv = document.getElementById('content');
+                contentDiv.innerHTML = '';
+                
+                for (let i = 0; i < result.length; i++) {
+                    contentDiv.innerHTML += `${result[i]['id']}. <b>${result[i].name}</b> (Синтаксис: <i>${result[i].syntax}</i>)</br>`;
+                }
+            } catch (error) {
+                console.error(error.message);
+                document.getElementById('content').innerHTML = "Помилка завантаження даних";
+            }
+        }
+        getData();
+    </script>
+</body>
+</html>
